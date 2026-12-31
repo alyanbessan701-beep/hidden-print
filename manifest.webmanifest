@@ -1,0 +1,11 @@
+{
+  "id": "./", "name": "بصمة خفيّة | Hidden Print", "short_name": "بصمة خفيّة", "lang": "ar", "dir": "auto",
+  "description": "Hide text and files inside pictures or any file",
+  "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#0a0d12", "theme_color": "#0a0d12",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
