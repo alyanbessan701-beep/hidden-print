@@ -2,6 +2,8 @@
 
 # بصمة خفيّة
 
+[افتح التطبيق](https://alyanbessan701-beep.github.io/hidden-print/)
+
 تطبيق يخفي نصاً أو صوراً أو فيديو أو ملفات داخل صورة أو فيديو أو صوت أو نص أو أي ملف، بكلمة سر، ثم يستخرجها. يعمل في المتصفح ويمكن تثبيته على اللابتوب والهاتف، بالعربية والإنجليزية. كل شيء يتم على جهازك، ولا يُرسل أي ملف إلى أي خادم.
 
 - **صورة عادية:** تتسع لنحو 3 كيلوبايت، ومصممة لتتحمل ضغط تطبيقات المراسلة.
@@ -11,6 +13,8 @@
 </div>
 
 # Hidden Print
+
+[Open the app](https://alyanbessan701-beep.github.io/hidden-print/)
 
 Hides text, pictures, videos or files inside a picture, video, audio clip, text or any file, with a password, and extracts them again. Runs in the browser and can be installed on laptops and phones, in Arabic and English. Everything happens on the device; no file is sent to a server.
 
