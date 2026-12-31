@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://hidden-print.web.app/sitemap.xml
