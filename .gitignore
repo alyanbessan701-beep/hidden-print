@@ -1,0 +1,9 @@
+node_modules/
+.firebase/
+firebase-debug.log
+.claude/
+*.tmp.*
+# early drafts, kept only on this computer
+docs/superpowers/
+mockups/
+parked/
