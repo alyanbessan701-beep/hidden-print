@@ -1,8 +1,8 @@
 // Network first so updates arrive on their own; the saved copy is used offline.
-const CACHE = 'hiddenprint-v10';
+const CACHE = 'hiddenprint-v11';
 const FILES = ['./', './index.html', './style.css', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
-  './js/app.js', './js/scene.js', './js/mark.js', './js/message.js', './js/password.js', './js/split.js', './js/i18n.js', './js/stego.js', './js/crypto.js', './js/payload.js', './js/pixels.js', './js/photo.js', './js/png.js', './js/zip.js'];
+  './js/app.js', './js/scene.js', './js/mark.js', './js/message.js', './js/password.js', './js/split.js', './js/i18n.js', './js/stego.js', './js/crypto.js', './js/payload.js', './js/pixels.js', './js/photo.js', './js/png.js', './js/zip.js', './js/wrap.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
