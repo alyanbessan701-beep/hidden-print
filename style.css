@@ -124,6 +124,8 @@ dialog.bad #message-line { color: var(--bad); }
   .tabs [aria-selected=true] { border-bottom-color: var(--blue); }
   .tabs [aria-selected=true] svg { color: var(--blue); }
   .tabs svg { width: 23px; }
+  /* On a tablet the English header is too wide for the word beside the install icon. */
+  @media (max-width: 52rem) { #install span { display: none; } }
 }
 @media (min-width: 60rem) {
   .panel { grid-template-columns: repeat(3, minmax(0, 1fr)); }

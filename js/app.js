@@ -107,7 +107,8 @@ function showCoverNote() {
     : place() === 'video' ? 'noteVideo'
     : /\.mp3$/i.test(name) ? 'noteMp3'
     : place() === 'audio' ? 'noteAudio'
-    : file && (/^text\/|json|xml$/.test(file.type) || /\.(txt|csv|md|json|xml|html?)$/i.test(name)) ? 'noteText' : null;
+    : /\.(svg|json|xml|html?)$/i.test(name) ? 'noteWhole'
+    : file && (/^text\//.test(file.type) || /\.(txt|csv|md)$/i.test(name)) ? 'noteText' : null;
   $('cover-note').hidden = !key;
   const photoRoom = coverSize && photoCapacity(coverSize.width, coverSize.height);
   if (key) $('cover-note').textContent = movedToFile ? t('noteTooBig', { need: size(secretSize()), room: size(photoRoom) }) : t(key);

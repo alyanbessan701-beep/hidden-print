@@ -3,7 +3,8 @@ import { pack, unpack } from './payload.js';
 import { capacityBytes, writeBits, readBits } from './pixels.js';
 import { writePhoto, openPhoto } from './photo.js';
 import { hideInZip, bodyEnd } from './zip.js';
-import { encodePng, decodePng, concat } from './png.js';
+import { wrapTail, findTail } from './wrap.js';
+import { encodePng, decodePng } from './png.js';
 
 /** Bytes a secret { type, name, data } takes once encrypted. */
 export const sealedSize = ({ name, data }) =>
@@ -36,10 +37,15 @@ function skipMark(start, length) {
   return new Uint8Array(0);
 }
 
-/** The header goes last so it can be found from the end of the file. */
+/** Adds sealed data after the end of cover (a Blob). The header goes last so it can be found from the end. */
+async function addTail(cover, header, body) {
+  const parts = await wrapTail(cover, header, body) || [skipMark(await startOf(cover), body.length + HEADER_SIZE), body, header];
+  return new Blob([cover, ...parts]);
+}
+
 export async function hideInFile(cover, secret, password) {
   const { header, body } = await seal(pack(secret), password);
-  return hideInZip(cover, header, body) || concat([cover, skipMark(cover.subarray(0, 12), body.length + HEADER_SIZE), body, header]);
+  return hideInZip(cover, header, body) || new Uint8Array(await (await addTail(new Blob([cover]), header, body)).arrayBuffer());
 }
 
 const IN_MEMORY = 300 * 1024 * 1024;
@@ -56,13 +62,19 @@ export async function hideInBlob(cover, secret, password) {
   const start = await startOf(cover);
   if (isZip(start)) return new Blob([await hideInFile(await whole(cover), secret, password)]);
   const { header, body } = await seal(pack(secret), password);
-  return new Blob([cover, skipMark(start, body.length + HEADER_SIZE), body, header]);
+  return addTail(cover, header, body);
 }
 
 /** Like extract, for a Blob of any size. */
 export async function extractBlob(blob, password) {
   const start = await startOf(blob), end = blob.size - HEADER_SIZE;
   if (isZip(start) || isPng(start)) return extract(await whole(blob), password);
+  const tail = await findTail(blob), inside = tail && await openHeader(tail.header, password);
+  if (inside) {
+    const body = await tail.body(inside.length);
+    if (!body) throw new Error('damaged');
+    return unpack(await openBody(inside, body));
+  }
   if (end < 0) return null;
   const opened = await openHeader(new Uint8Array(await blob.slice(end).arrayBuffer()), password);
   if (!opened) return null;
@@ -72,6 +84,7 @@ export async function extractBlob(blob, password) {
 
 /** Returns the secret, or null when nothing opens with this password. Throws 'damaged'. */
 export async function extract(bytes, password) {
+  if (!isZip(bytes) && !isPng(bytes)) return extractBlob(new Blob([bytes]), password);
   // The tail comes first: hiding in pixels rewrites the file, so a tail is always newer.
   if (bytes.length >= HEADER_SIZE) {
     const opened = await openHeader(bytes.subarray(bytes.length - HEADER_SIZE), password);
